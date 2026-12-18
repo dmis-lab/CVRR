@@ -1,8 +1,12 @@
 # Reason Through the Latent!
 
-Official implementation of **Causal Visual Recurrent Reasoning (CVRR)**.
+Official implementation of **Causal Visual Recurrent Reasoning (CVRR)**, accepted at **ICLR 2027**.
 
 ## Overview
+
+<p align="center">
+  <img src="assets/overview.png" alt="CVRR Overview" width="100%">
+</p>
 
 Latent visual states can retain task-relevant information without being used by
 the answer decoder. CVRR is designed to make that visual information causally
@@ -25,22 +29,6 @@ For Qwen2.5-VL-7B, the default configuration uses boundary layer 20, decoder
 layer 21 as the shared transition, four recurrent states, and rank-32 LoRA on
 the transition layer's attention and MLP projections. The dense backbone stays
 frozen, and training uses answer-token cross entropy only.
-
-```text
-Image + Question
-      |
-Frozen layers 0--20
-      |
-Native multimodal initialization
-      |
-Shared layer-21 recurrent transition x T
-      |
-Final recurrent question state
-      |
-Frozen layers 22--27
-      |
-Answer
-```
 
 ## Installation
 
@@ -258,4 +246,14 @@ CVRR/
 ├── pyproject.toml
 ├── requirements.txt
 └── README.md
+```
+
+## Citation
+```bibtex
+@article{park2026reason,
+  title={Reason through the latent! Making latent visual reasoning necessary},
+  author={Park, Suhyeong and Jung, Junha and Kang, Jaewoo},
+  journal={arXiv preprint arXiv:2609.06746},
+  year={2026}
+}
 ```
